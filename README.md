@@ -1,152 +1,177 @@
-# Patient Risk Scoring API
+# 🩺 Patient Risk Scoring API + UI
 
-A production-ready REST API that predicts patient risk scores using cosine similarity against a reference patient dataset.
+A full-stack machine learning application that predicts patient risk scores by identifying clinically similar patient profiles using cosine similarity. The system exposes a REST API using FastAPI and provides an interactive UI using Streamlit.
 
----
 
-## Project Description
+## 🚀 Features
 
-Given a patient's age, blood pressure, and cholesterol level, the API:
-- Compares the input against a reference dataset of patients
-- Finds the top 3 most similar patients using cosine similarity
-- Returns a risk score (mean risk of the top 3 matches) and details of the similar patients
+- FastAPI backend with RESTful endpoints  
+- Cosine similarity–based patient risk scoring  
+- Structured data preprocessing pipeline  
+- Real-time prediction interface using Streamlit  
+- Modular and scalable project architecture  
 
----
+## 🧠 How It Works
 
-## Setup Steps
+1. User inputs patient data (age, blood pressure, cholesterol)  
+2. Input is converted into a numerical feature vector  
+3. Cosine similarity is computed against existing patient dataset  
+4. Top 3 most similar patients are selected  
+5. Risk score is calculated as the average of similar patients' risks  
 
-### 1. Clone the repository
 
-```bash
-git clone https://github.com/your-username/patient-risk-api.git
-cd patient-risk-api
-```
+## 🛠️ Tech Stack
 
-### 2. Create and activate a virtual environment
+- **Language:** Python  
+- **Backend:** FastAPI  
+- **Machine Learning:** Scikit-learn  
+- **Frontend/UI:** Streamlit  
+- **Libraries:** NumPy, Requests  
 
-```bash
-python -m venv venv
-source venv/bin/activate        # On Windows: venv\Scripts\activate
-```
-
-### 3. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-## Run Command
-
-```bash
-uvicorn app.main:app --reload
-```
-
-The API will be available at: `http://127.0.0.1:8000`
-
-Interactive docs (Swagger UI): `http://127.0.0.1:8000/docs`
-
----
-
-## API Endpoints
-
-### `GET /`
-
-Health check endpoint.
-
-**Response:**
-```json
-{
-  "message": "Patient Risk Scoring API is running."
-}
-```
-
----
-
-### `POST /predict`
-
-Predicts the risk score for a patient.
-
-**Request Body:**
-
-| Field  | Type  | Constraints         | Description          |
-|--------|-------|---------------------|----------------------|
-| age    | float | 0 < age < 120       | Patient age in years |
-| bp     | float | > 0                 | Blood pressure       |
-| chol   | float | > 0                 | Cholesterol level    |
-
----
-
-## Sample Request & Response
-
-### Request
-
-```bash
-curl -X POST "http://127.0.0.1:8000/predict" \
-     -H "Content-Type: application/json" \
-     -d '{"age": 55, "bp": 138, "chol": 235}'
-```
-
-### Response
-
-```json
-{
-  "risk_score": 0.45,
-  "similar_patients": [
-    {
-      "age": 55,
-      "bp": 140,
-      "chol": 240,
-      "risk": 0.5,
-      "similarity": 0.9999
-    },
-    {
-      "age": 52,
-      "bp": 135,
-      "chol": 230,
-      "risk": 0.4,
-      "similarity": 0.9998
-    },
-    {
-      "age": 58,
-      "bp": 145,
-      "chol": 250,
-      "risk": 0.55,
-      "similarity": 0.9997
-    }
-  ]
-}
-```
-
----
-
-## Project Structure
+## 📂 Project Structure
 
 ```
+
 patient-risk-api/
-├── app/
-│   ├── main.py                  # FastAPI app and routes
+│── app/
+│   ├── main.py
 │   ├── schemas/
-│   │   └── patient.py           # Pydantic request model
 │   ├── services/
-│   │   └── risk_service.py      # Core risk scoring logic
 │   ├── models/
-│   │   └── similarity.py        # Cosine similarity computation
 │   ├── data/
-│   │   └── dataset.py           # Reference patient dataset
 │   └── utils/
-│       └── preprocess.py        # Feature vector conversion
-├── requirements.txt
-└── README.md
+│
+│── ui/
+│   └── app.py
+│
+│── requirements.txt
+│── README.md
+
 ```
 
 ---
 
-## Tech Stack
+## ▶️ Running the Project Locally
 
-- **FastAPI** — Web framework
-- **Pydantic** — Data validation
-- **scikit-learn** — Cosine similarity
-- **NumPy** — Numerical operations
-- **Uvicorn** — ASGI server
+### 1️⃣ Clone the Repository
+
+```
+
+git clone [https://github.com/DHIRAVIYASUNDARAM/patient-risk-api.git](https://github.com/DHIRAVIYASUNDARAM/patient-risk-api.git)
+cd patient-risk-api
+
+```
+
+---
+
+### 2️⃣ Create Virtual Environment
+
+```
+
+python -m venv .venv
+.venv\Scripts\activate
+
+```
+
+---
+
+### 3️⃣ Install Dependencies
+
+```
+
+pip install -r requirements.txt
+pip install streamlit requests
+
+```
+
+---
+
+### 4️⃣ Run Backend (FastAPI)
+
+```
+
+uvicorn app.main:app --reload
+
+```
+
+---
+
+### 5️⃣ Run Frontend (Streamlit)
+
+```
+
+streamlit run ui/app.py
+
+```
+
+---
+
+## 🌐 Access the Application
+
+- API Documentation (Swagger UI):  
+  http://127.0.0.1:8000/docs  
+
+- Streamlit UI:  
+  http://localhost:8501  
+
+---
+
+## 📌 Example API Request
+
+```
+
+POST /predict
+
+````
+
+### Request Body:
+```json
+{
+  "age": 50,
+  "bp": 150,
+  "chol": 230
+}
+````
+
+### Response:
+
+```json
+{
+  "risk_score": 0.25,
+  "similar_patients": [...]
+}
+```
+
+---
+
+## ⚠️ Limitations
+
+* Uses a small synthetic dataset
+* No feature scaling (similarity scores may be biased)
+* No database or persistent storage
+* No authentication or security layer
+
+---
+
+## 🔮 Future Improvements
+
+* Apply feature scaling (StandardScaler / MinMaxScaler)
+* Integrate real-world healthcare datasets
+* Add database support (PostgreSQL / MongoDB)
+* Implement authentication and role-based access
+* Dockerize and deploy to cloud (AWS / GCP)
+
+---
+
+## 📜 License
+
+This project is for educational and demonstration purposes.
+
+---
+
+## 👨‍💻 Author
+
+**Dhiraviya S**
+GitHub: [https://github.com/DHIRAVIYASUNDARAM](https://github.com/DHIRAVIYASUNDARAM)
+
+
